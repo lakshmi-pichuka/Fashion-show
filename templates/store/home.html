@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}ShopEasy | Discover your style{% endblock %}
+{% block content %}
+<section class="hero"><div class="hero-text"><span class="eyebrow light">THE NEW SEASON EDIT</span><h1>Wear what<br>makes you <i>feel good.</i></h1><p>Easy-to-love styles for every day, every plan and every you.</p><a class="button button-light" href="{% url 'products' %}">Explore the collection</a></div><div class="hero-note">NEW SEASON<br><b>NEW YOU</b></div></section>
+<section class="section"><div class="section-heading"><div><span class="eyebrow">SHOP YOUR WAY</span><h2>Made for every you.</h2></div><a href="{% url 'products' %}">View everything →</a></div>
+<div class="category-grid">
+<a class="category-tile women-tile" href="{% url 'products' %}?audience=Women"><span>01 / WOMEN</span><h3>Her kind<br>of style.</h3><b>Shop women →</b></a>
+<a class="category-tile men-tile" href="{% url 'products' %}?audience=Men"><span>02 / MEN</span><h3>Everyday<br>essentials.</h3><b>Shop men →</b></a>
+<a class="category-tile kids-tile" href="{% url 'products' %}?audience=Kids"><span>03 / KIDS</span><h3>Little looks,<br>big energy.</h3><b>Shop kids →</b></a>
+</div></section>
+<section class="section featured-section"><div class="section-heading"><div><span class="eyebrow">A FEW GOOD FINDS</span><h2>Picked for you.</h2></div><a href="{% url 'products' %}">Shop all →</a></div>
+<div class="product-grid">{% for product in featured %}{% include "store/product_card.html" %}{% empty %}<p class="empty">Your collection is getting ready. Add products in the admin panel to see them here.</p>{% endfor %}</div></section>
+{% endblock %}

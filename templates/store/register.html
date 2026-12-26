@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Create account | ShopEasy{% endblock %}
+{% block content %}<section class="form-page"><div class="form-card"><a class="brand" href="{% url 'login' %}">shop<span>easy.</span></a><span class="eyebrow">JOIN THE COMMUNITY</span><h1>Create your account</h1><p class="muted">A little style inspiration, just for you.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button class="button full">Create account</button></form><p class="muted center">Already a member? <a href="{% url 'login' %}">Sign in</a></p></div></section>{% endblock %}

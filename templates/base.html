@@ -1,0 +1,21 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}ShopEasy | Style, made yours{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+{% if user.is_authenticated %}
+<header class="topbar">
+  <a class="brand" href="{% url 'home' %}">shop<span>easy.</span></a>
+  <nav><a href="{% url 'home' %}">Home</a><a href="{% url 'products' %}">Shop all</a><a href="{% url 'products' %}?audience=Women">Women</a><a href="{% url 'products' %}?audience=Men">Men</a><a href="{% url 'products' %}?audience=Kids">Kids</a><a href="{% url 'orders' %}">My orders</a></nav>
+  <div class="nav-right"><a class="bag-link" href="{% url 'cart' %}">Bag ({{ cart_count }})</a><a href="{% url 'logout' %}">Log out</a></div>
+</header>
+{% endif %}
+<main>{% if messages %}<div class="messages">{% for message in messages %}<p class="message">{{ message }}</p>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main>
+<footer><span>shop<span class="accent">easy.</span></span><small>Everyday style. Thoughtfully found.</small></footer>
+</body></html>

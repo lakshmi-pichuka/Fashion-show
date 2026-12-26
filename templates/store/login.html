@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Welcome | ShopEasy{% endblock %}
+{% block content %}
+<section class="auth-shell">
+ <div class="auth-visual"><div class="auth-copy"><span class="eyebrow light">YOUR STYLE JOURNEY STARTS HERE</span><h1>Find the pieces<br>that feel like <i>you.</i></h1><p>Fresh finds for every mood, moment and version of you.</p></div></div>
+ <div class="auth-panel"><a class="brand auth-brand" href="#">shop<span>easy.</span></a><span class="eyebrow">WELCOME BACK</span><h2>Sign in to your style space</h2><p class="muted">Your next favourite look is waiting.</p>
+ {% for message in messages %}<p class="form-error">{{ message }}</p>{% endfor %}
+ <form method="post">{% csrf_token %}<label>Username</label><input name="username" required autocomplete="username" placeholder="Enter your username"><label>Password</label><input type="password" name="password" required autocomplete="current-password" placeholder="Enter your password"><button class="button full">Sign in</button></form>
+ <p class="muted center">New to ShopEasy? <a href="{% url 'register' %}">Create an account</a></p>
+ </div>
+</section>{% endblock %}

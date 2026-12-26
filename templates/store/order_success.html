@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}Order placed | ShopEasy{% endblock %}{% block content %}<section class="success-panel"><span class="eyebrow">THANK YOU</span><h1>Your order is placed.</h1><p>Your order number is <b>#{{ order.pk }}</b>. This is a demo checkout; no payment was taken.</p><a class="button" href="{% url 'orders' %}">View my orders</a></section>{% endblock %}
